@@ -1012,6 +1012,107 @@ body.intro-active { overflow: hidden; }
 .hero-buddy.popped { animation: buddy-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .hero-buddy-text p:last-child { margin-top: 0.3rem; color: var(--muted); font-size: 0.95rem; }
 
+/* Section avatars: jump in, point at the heading, read aloud on tap */
+.has-buddy { position: relative; }
+.section-heading.has-buddy {
+  padding-right: 128px;
+  max-width: calc(46ch + 128px);
+}
+.contact-card.has-buddy { padding-top: clamp(2.4rem, 5vw, 2.6rem); }
+
+.section-buddy {
+  position: absolute;
+  right: 4px;
+  bottom: -8px;
+  height: 124px;
+  cursor: pointer;
+  z-index: 2;
+}
+.contact-card .section-buddy { top: 1rem; right: 1.4rem; bottom: auto; }
+.section-buddy::after {
+  /* soft ground shadow */
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -3px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.14);
+  filter: blur(2px);
+  z-index: -1;
+}
+:root[data-theme="dark"] .section-buddy::after { background: rgba(0, 0, 0, 0.5); }
+/* light rim so her black hair stays visible on the dark theme */
+:root[data-theme="dark"] .buddy img { filter: drop-shadow(0 0 1.5px rgba(230, 255, 250, 0.7)); }
+
+.buddy-badge {
+  position: absolute;
+  top: -6px;
+  right: -14px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #fff;
+  font-size: 1rem;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.35);
+  pointer-events: none;
+}
+.hero-buddy .buddy-badge { top: 4px; right: -6px; }
+
+/* resting pose = pointing left at the heading */
+.section-buddy .buddy-arm { transform: rotate(-50deg); }
+
+.js-anim .section-buddy:not(.landed) { opacity: 0; pointer-events: none; }
+.section-buddy.landed { animation: buddy-jump-in 0.85s cubic-bezier(0.3, 0.9, 0.4, 1) both; }
+.section-buddy.landed .buddy-arm { animation: buddy-point 0.9s ease-out 0.75s both; }
+.section-buddy.landed .buddy-badge { animation: bubble-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both; }
+
+@keyframes buddy-jump-in {
+  0%   { opacity: 0; transform: translate(110px, -10px) rotate(12deg); }
+  30%  { opacity: 1; transform: translate(60px, -70px) rotate(6deg); }
+  62%  { transform: translate(0, 0) rotate(0) scale(1.12, 0.86); }
+  78%  { transform: translateY(-14px) scale(0.95, 1.06); }
+  90%  { transform: translateY(0) scale(1.04, 0.96); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes buddy-point {
+  0%   { transform: rotate(0deg); }
+  45%  { transform: rotate(-58deg); }
+  62%  { transform: rotate(-44deg); }
+  80%  { transform: rotate(-56deg); }
+  100% { transform: rotate(-50deg); }
+}
+
+/* while reading aloud */
+.buddy.speaking .buddy-body { animation: buddy-bob 0.7s ease-in-out infinite; transform-origin: 50% 100%; }
+.section-buddy.speaking .buddy-arm { animation: talk-arm 0.9s ease-in-out infinite alternate; }
+.hero-buddy.speaking .buddy-arm { animation: wave-arm 0.6s ease-in-out infinite alternate; }
+.buddy.speaking .buddy-badge { animation: badge-pulse 1s ease-in-out infinite; }
+@keyframes buddy-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px) rotate(-1deg); }
+}
+@keyframes talk-arm {
+  from { transform: rotate(-50deg); }
+  to   { transform: rotate(-32deg); }
+}
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.55); }
+  50%      { box-shadow: 0 0 0 8px rgba(45, 212, 191, 0); }
+}
+.reading-now { outline: 2px dashed var(--primary-soft); outline-offset: 10px; border-radius: var(--radius-md); }
+
+@media (max-width: 620px) {
+  .section-heading.has-buddy { padding-right: 92px; }
+  .section-buddy { height: 96px; right: 0; }
+  .contact-card .section-buddy { top: 0.6rem; right: 0.8rem; height: 84px; }
+  .contact-card.has-buddy { padding-top: 5.6rem; }
+}
+
 /* =========================================================
    Responsive
    ========================================================= */

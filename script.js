@@ -230,7 +230,6 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     window.setTimeout(() => wave(heroBuddy), 650);
   }
 
-  heroBuddy?.addEventListener("click", () => wave(heroBuddy));
   heroBuddy?.addEventListener("mouseenter", () => {
     if (!heroBuddy.classList.contains("waving")) wave(heroBuddy);
   });
@@ -264,4 +263,172 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finishIntro();
   }, { once: true });
+})();
+
+
+/* -------------------------------------------------
+   Section avatars: jump in when a section scrolls into view,
+   point at the heading, and read the section aloud on tap.
+   ------------------------------------------------- */
+(() => {
+  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
+  const BUDDY_IMGS =
+    '<img class="buddy-body" src="assets/girl-body.png" alt="" width="500" height="880">' +
+    '<img class="buddy-arm" src="assets/girl-arm.png" alt="" width="500" height="880">';
+  const BADGE_PLAY = '<i class="bx bx-volume-full" aria-hidden="true"></i>';
+  const BADGE_STOP = '<i class="bx bx-stop" aria-hidden="true"></i>';
+
+  /* ---- pick a soft, friendly voice ---- */
+  const PREFERRED_VOICES = [
+    /Microsoft (Aria|Jenny|Ava|Emma|Sonia|Libby|Natasha) Online/i,
+    /Google UK English Female/i,
+    /Samantha/i, /Karen/i, /Moira/i, /Tessa/i, /Serena/i, /Fiona/i,
+    /Google US English/i,
+    /Microsoft (Zira|Hazel|Susan)/i,
+    /female/i,
+  ];
+  let voice = null;
+  function pickVoice() {
+    if (!synth) return;
+    const voices = synth.getVoices().filter((v) => /^en/i.test(v.lang));
+    for (const re of PREFERRED_VOICES) {
+      const match = voices.find((v) => re.test(v.name));
+      if (match) { voice = match; return; }
+    }
+    voice = voices[0] || null;
+  }
+  if (synth) {
+    pickVoice();
+    synth.addEventListener?.("voiceschanged", pickVoice);
+  }
+
+  /* ---- turn a section into speakable text ---- */
+  const READ_SEL = "h1, h2, h3, h4, p, li, blockquote, figcaption, .impact-item";
+  function sectionText(container) {
+    const parts = [];
+    container.querySelectorAll(READ_SEL).forEach((el) => {
+      if (el.closest(".section-buddy, .hero-buddy-card, .intro, .contact-links")) return;
+      const parentMatch = el.parentElement?.closest(READ_SEL);
+      if (parentMatch && container.contains(parentMatch)) return; // avoid reading twice
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll(".section-index, i, .wave-emoji").forEach((n) => n.remove());
+      let text = clone.textContent.replace(/\s+/g, " ").trim();
+      if (!text) return;
+      text = text.replace(/\s*·\s*/g, ", ").replace(/(\d)\s*[–-]\s*(\w)/g, "$1 to $2").replace(/\s*&\s*/g, " and ");
+      if (!/[.!?:]$/.test(text)) text += ".";
+      parts.push(text);
+    });
+    return parts.join(" ");
+  }
+
+  // Browsers cut off very long utterances, so speak sentence-sized chunks.
+  function chunk(text) {
+    const sentences = text.match(/[^.!?]+[.!?]+["')\]]*\s*/g) || [text];
+    const chunks = [];
+    let cur = "";
+    sentences.forEach((s) => {
+      if ((cur + s).length > 220 && cur) { chunks.push(cur.trim()); cur = ""; }
+      cur += s;
+    });
+    if (cur.trim()) chunks.push(cur.trim());
+    return chunks;
+  }
+
+  /* ---- playback state ---- */
+  let active = null; // { buddy, container }
+  let runId = 0;
+
+  function setIdle(entry) {
+    if (!entry) return;
+    entry.buddy.classList.remove("speaking");
+    entry.container.classList.remove("reading-now");
+    entry.buddy.setAttribute("aria-pressed", "false");
+    const badge = entry.buddy.querySelector(".buddy-badge");
+    if (badge) badge.innerHTML = BADGE_PLAY;
+  }
+
+  function stop() {
+    runId++;
+    synth?.cancel();
+    setIdle(active);
+    active = null;
+  }
+
+  function read(buddy, container, intro) {
+    if (!synth) return;
+    const wasMine = active && active.buddy === buddy;
+    stop();
+    if (wasMine) return; // second tap = stop
+
+    const myRun = runId;
+    active = { buddy, container };
+    buddy.classList.remove("waving");
+    buddy.classList.add("speaking");
+    buddy.setAttribute("aria-pressed", "true");
+    container.classList.add("reading-now");
+    const badge = buddy.querySelector(".buddy-badge");
+    if (badge) badge.innerHTML = BADGE_STOP;
+
+    const chunks = chunk((intro ? intro + " " : "") + sectionText(container));
+    chunks.forEach((part, i) => {
+      const u = new SpeechSynthesisUtterance(part);
+      if (voice) { u.voice = voice; u.lang = voice.lang; } else { u.lang = "en-US"; }
+      u.pitch = 1.2;  // a little brighter / sweeter
+      u.rate = 0.95;  // unhurried
+      u.volume = 1;
+      if (i === chunks.length - 1) {
+        u.onend = () => { if (myRun === runId) { setIdle(active); active = null; } };
+      }
+      u.onerror = () => { if (myRun === runId) { setIdle(active); active = null; } };
+      synth.speak(u);
+    });
+  }
+
+  window.addEventListener("pagehide", stop);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && active) stop(); });
+
+  /* ---- hero avatar reads the hero ---- */
+  const heroBuddy = document.getElementById("hero-buddy");
+  const hero = document.getElementById("home");
+  if (heroBuddy && hero) {
+    if (synth) heroBuddy.insertAdjacentHTML("beforeend", `<span class="buddy-badge">${BADGE_PLAY}</span>`);
+    heroBuddy.addEventListener("click", () => read(heroBuddy, hero.querySelector(".hero-copy") || hero, "Hi! I'm Susrita."));
+  }
+
+  /* ---- add an avatar to every section ---- */
+  const targets = [
+    ...document.querySelectorAll(".section > .section-heading"),
+    ...document.querySelectorAll(".contact-card"),
+  ];
+  const buddies = [];
+  targets.forEach((host) => {
+    const section = host.closest("section") || host;
+    const title = host.querySelector("h2")?.textContent.trim() || "this section";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "buddy section-buddy";
+    btn.setAttribute("aria-label", synth ? `Read aloud: ${title}` : `Avatar pointing at: ${title}`);
+    btn.setAttribute("aria-pressed", "false");
+    btn.title = synth ? "Tap me to listen" : "";
+    btn.innerHTML = BUDDY_IMGS + (synth ? `<span class="buddy-badge">${BADGE_PLAY}</span>` : "");
+    host.classList.add("has-buddy");
+    host.appendChild(btn);
+    btn.addEventListener("click", () => read(btn, section));
+    buddies.push(btn);
+  });
+
+  const canAnimate = document.documentElement.classList.contains("js-anim") && !prefersReducedMotion;
+  if (!canAnimate || !("IntersectionObserver" in window)) {
+    buddies.forEach((b) => b.classList.add("landed"));
+    return;
+  }
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      // small delay so she lands just after the heading slides in
+      window.setTimeout(() => entry.target.classList.add("landed"), 250);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.6 });
+  buddies.forEach((b) => io.observe(b));
 })();
