@@ -839,6 +839,180 @@ main { padding-bottom: var(--section-gap); }
 .js-anim .experience-grid .reveal.visible:nth-child(even) { transition-delay: 0.08s; }
 
 /* =========================================================
+   Avatar ("buddy") — pop up + wave
+   ========================================================= */
+.buddy {
+  position: relative;
+  display: block;
+  aspect-ratio: 500 / 880;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.buddy img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+/* pivot = elbow (135px, 428px of the 500×880 source) */
+.buddy-arm { transform-origin: 27% 48.6%; }
+.buddy.waving .buddy-arm { animation: wave-arm 0.5s ease-in-out 4 alternate; }
+.buddy.waving .buddy-body { animation: buddy-sway 1s ease-in-out 2; transform-origin: 50% 100%; }
+
+@keyframes wave-arm {
+  0%   { transform: rotate(-6deg); }
+  100% { transform: rotate(18deg); }
+}
+@keyframes buddy-sway {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-1.5deg); }
+  75%      { transform: rotate(1.5deg); }
+}
+@keyframes buddy-pop {
+  0%   { opacity: 0; transform: translateY(70%) scale(0.3); }
+  55%  { opacity: 1; transform: translateY(-8%) scale(1.08); }
+  72%  { transform: translateY(2%) scale(0.96, 1.04); }
+  86%  { transform: translateY(-2%) scale(1.02, 0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.wave-emoji {
+  display: inline-block;
+  transform-origin: 70% 80%;
+  animation: emoji-wave 2.4s ease-in-out infinite;
+}
+@keyframes emoji-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(16deg); }
+  20%, 40% { transform: rotate(-8deg); }
+}
+
+/* Intro overlay ------------------------------------------ */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: none;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 45%, var(--primary-soft), transparent 55%),
+    var(--bg-solid);
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.show-intro .intro {
+  display: grid;
+  /* failsafe: hide on its own even if script.js never runs */
+  animation: intro-failsafe 0.01s linear 7s forwards;
+}
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+.intro.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro-stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+}
+.intro-buddy {
+  height: min(52vh, 420px);
+  animation: buddy-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+.intro.done .intro-buddy { transform: scale(0.8); transition: transform 0.6s ease; }
+.intro-shadow {
+  width: min(18vh, 150px);
+  height: 14px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.14);
+  filter: blur(3px);
+  animation: shadow-pop 0.9s ease 0.2s both;
+}
+@keyframes shadow-pop {
+  0% { opacity: 0; transform: scale(0.2); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.intro-bubble {
+  position: relative;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.3rem;
+  border-radius: 20px;
+  background: var(--surface-solid);
+  color: var(--heading);
+  box-shadow: var(--shadow);
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+  animation: bubble-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both;
+}
+.intro-bubble small {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: "Manrope", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.intro-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  background: var(--surface-solid);
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 3px;
+}
+@keyframes bubble-pop {
+  0%   { opacity: 0; transform: translateY(12px) scale(0.6); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.intro-skip {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.intro-skip:hover { color: var(--heading); }
+body.intro-active { overflow: hidden; }
+
+/* Hero avatar card --------------------------------------- */
+.hero-buddy-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding-block: 1rem;
+}
+.hero-buddy {
+  flex-shrink: 0;
+  height: 132px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.hero-buddy::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: 118px;
+  height: 118px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-soft), var(--secondary-soft));
+  z-index: -1;
+}
+.hero-buddy.popped { animation: buddy-pop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.hero-buddy-text p:last-child { margin-top: 0.3rem; color: var(--muted); font-size: 0.95rem; }
+
+/* =========================================================
    Responsive
    ========================================================= */
 @media (max-width: 1000px) {

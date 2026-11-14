@@ -200,3 +200,68 @@ if ("IntersectionObserver" in window) {
    ------------------------------------------------- */
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+/* -------------------------------------------------
+   Avatar intro: pop up, wave hello, then fade away.
+   The hero avatar pops in afterwards and waves on tap/hover.
+   ------------------------------------------------- */
+(() => {
+  const root = document.documentElement;
+  const intro = document.getElementById("intro");
+  const introBuddy = intro?.querySelector(".buddy");
+  const skipBtn = document.getElementById("intro-skip");
+  const heroBuddy = document.getElementById("hero-buddy");
+
+  function wave(buddy) {
+    if (!buddy || prefersReducedMotion) return;
+    buddy.classList.remove("waving");
+    void buddy.offsetWidth; // restart the animation
+    buddy.classList.add("waving");
+  }
+  [introBuddy, heroBuddy].forEach((b) =>
+    b?.addEventListener("animationend", (e) => {
+      if (e.animationName === "wave-arm") b.classList.remove("waving");
+    })
+  );
+
+  function greetInHero() {
+    if (!heroBuddy || prefersReducedMotion) return;
+    heroBuddy.classList.add("popped");
+    window.setTimeout(() => wave(heroBuddy), 650);
+  }
+
+  heroBuddy?.addEventListener("click", () => wave(heroBuddy));
+  heroBuddy?.addEventListener("mouseenter", () => {
+    if (!heroBuddy.classList.contains("waving")) wave(heroBuddy);
+  });
+
+  if (!intro || !root.classList.contains("show-intro")) {
+    intro?.remove();
+    greetInHero();
+    return;
+  }
+
+  let finished = false;
+  const timers = [];
+  function finishIntro() {
+    if (finished) return;
+    finished = true;
+    timers.forEach(clearTimeout);
+    intro.classList.add("done");
+    document.body.classList.remove("intro-active");
+    window.setTimeout(() => {
+      intro.remove();
+      root.classList.remove("show-intro");
+    }, 650);
+    window.setTimeout(greetInHero, 350);
+  }
+
+  document.body.classList.add("intro-active");
+  timers.push(window.setTimeout(() => wave(introBuddy), 1000)); // after the pop-up lands
+  timers.push(window.setTimeout(finishIntro, 3600));
+  skipBtn?.addEventListener("click", finishIntro);
+  intro.addEventListener("click", finishIntro);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") finishIntro();
+  }, { once: true });
+})();
