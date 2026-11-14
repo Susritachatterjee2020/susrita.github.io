@@ -3,11 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Susrita Chatterjee | Product Thinking & AI Engineering</title>
+  <title>Susrita Chatterjee | Product Management &amp; AI Engineering</title>
   <meta
     name="description"
-    content="Portfolio of Susrita Chatterjee, an AI solutions engineer combining product thinking, technical depth, and business impact."
+    content="Susrita Chatterjee connects product thinking with hands-on AI engineering to build useful systems and deliver measurable business outcomes."
   >
+  <meta name="theme-color" content="#0f766e">
+
+  <meta property="og:title" content="Susrita Chatterjee | Product Management &amp; AI Engineering">
+  <meta property="og:description" content="Product-minded AI engineer translating customer and business needs into useful systems and measurable outcomes.">
+  <meta property="og:type" content="website">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -15,23 +21,24 @@
     rel="stylesheet"
   >
   <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
-  <div class="page-glow page-glow-one"></div>
-  <div class="page-glow page-glow-two"></div>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-  <nav class="navbar">
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
+  <div class="page-glow page-glow-three" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#home">Skip to content</a>
+
+  <nav class="navbar" id="navbar">
     <a class="brand" href="#home">
       <span class="brand-mark">SC</span>
       <span class="brand-text">Susrita Chatterjee</span>
     </a>
 
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <i class="bx bx-menu"></i>
-    </button>
-
-    <ul class="nav-links">
+    <ul class="nav-links" id="nav-links">
       <li><a href="#story">Story</a></li>
       <li><a href="#focus">Focus</a></li>
       <li><a href="#highlights">Highlights</a></li>
@@ -41,45 +48,77 @@
       <li><a href="#testimonials">Testimonials</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch color theme" title="Switch color theme">
+        <i class="bx bx-sun" aria-hidden="true"></i>
+      </button>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <i class="bx bx-menu" aria-hidden="true"></i>
+      </button>
+    </div>
   </nav>
 
   <header class="hero" id="home">
     <div class="hero-copy reveal">
-      <h1>I turn complex AI capabilities into useful products and measurable business outcomes.</h1>
+      <p class="availability">
+        <span class="availability-dot" aria-hidden="true"></span>
+        Product management | AI engineering | Business impact
+      </p>
+      <h1>
+        <span class="line">I turn complex AI</span>
+        <span class="line">capabilities into useful</span>
+        <span class="line">products with measurable</span>
+        <span class="line accent-line">business impact.</span>
+      </h1>
       <p class="hero-text">
         I am Susrita Chatterjee, an AI solutions engineer with a product mindset and hands-on expertise
         across generative AI, machine learning, and data systems. I enjoy translating user and business
-        needs into practical solutions, guiding ideas from problem discovery through design and delivery.
+        needs into thoughtful solutions, then working across teams to deliver them responsibly and well.
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">Explore My Work</a>
+        <a class="btn btn-primary" href="#work">
+          <span>Explore My Work</span>
+          <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+        </a>
         <a class="btn btn-secondary" href="#contact">Get In Touch</a>
       </div>
+
+      <ul class="hero-tags" aria-label="Core areas">
+        <li>Product Management</li>
+        <li>GenAI &amp; GraphRAG</li>
+        <li>AI Automation</li>
+        <li>Technical Product Delivery</li>
+      </ul>
     </div>
 
     <aside class="hero-panel reveal">
       <div class="panel-card impact-stack">
-        <div>
-          <strong>200+</strong>
-          <span>students mentored on pursuing higher studies and achieving scholarships</span>
+        <div class="impact-item">
+          <strong data-count="200" data-suffix="+">0</strong>
+          <span>students mentored on higher studies and scholarship applications</span>
         </div>
-        <div>
-          <strong>15+</strong>
+        <div class="impact-item">
+          <strong data-count="15" data-suffix="+">0</strong>
           <span>global interns mentored through Mitacs programs</span>
+        </div>
+        <div class="impact-item">
+          <strong data-count="50" data-suffix="%">0</strong>
+          <span>less time spent on business processes through AI automation</span>
         </div>
       </div>
 
       <div class="panel-card mentor-snapshot">
-        <p class="panel-label">Skills & Interests</p>
+        <p class="panel-label">Skills &amp; Interests</p>
         <p>
           Working across Python, PyTorch, TensorFlow, LLMs, RAG systems, computer vision,
           reinforcement learning, prompt engineering, Linux, Git, and applied AI product thinking.
         </p>
         <ul class="interest-list">
-          <li><i class="bx bx-music"></i> Piano playing</li>
-          <li><i class="bx bx-pencil"></i> Crochet and sketching</li>
-          <li><i class="bx bx-globe"></i> Learning new languages</li>
+          <li><i class="bx bx-music" aria-hidden="true"></i> Piano playing</li>
+          <li><i class="bx bx-pencil" aria-hidden="true"></i> Crochet and sketching</li>
+          <li><i class="bx bx-globe" aria-hidden="true"></i> Learning new languages</li>
         </ul>
       </div>
     </aside>
@@ -87,74 +126,78 @@
 
   <main>
     <section class="section story-section" id="story">
-      <article class="card story-card reveal">
-        <p class="section-kicker"><i class="bx bx-user-circle"></i> Story</p>
+      <div class="section-heading reveal">
+        <p class="section-kicker"><span class="section-index">01</span><i class="bx bx-user-circle" aria-hidden="true"></i> Story</p>
         <h2>I connect product thinking with strong technical execution.</h2>
-        <p>
-          My work starts with understanding a user or business problem, then brings together product
-          discovery, stakeholder collaboration, and engineering to create a useful solution. I have
-          delivered AI-enabled workflows in banking, computer vision and geospatial tools, and
-          consumer-facing AI research projects.
-        </p>
-        <p>
-          I am building toward product management roles where I can combine customer insight, product
-          strategy, and technical expertise to shape AI products from the initial problem through launch
-          and ongoing improvement.
-        </p>
-        <p>
-          I also mentor university students exploring early-career opportunities, graduate studies,
-          interview preparation, and long-term career direction in AI, data, and technology.
-        </p>
-      </article>
+      </div>
 
-      <article class="card reveal">
-        <p class="section-kicker"><i class="bx bx-book-open"></i> Education</p>
-        <h2>Academic foundation</h2>
-        <div class="stack-list">
-          <div class="stack-item">
-            <h3>Saint Mary's University</h3>
-            <p>MSc in Computer Science, Sep 2023 - Aug 2025</p>
-            <p>GPA 4.15 / 4.3 | Durland Scholarship | Mitacs Graduate Fellowship</p>
+      <div class="story-grid">
+        <article class="card story-card reveal">
+          <p>
+            My work starts with understanding a user or business problem, then brings together product
+            thinking, engineering, and collaboration to shape a useful solution. I have built AI workflows
+            in banking and worked across machine learning, computer vision, geospatial projects, and
+            consumer AI.
+          </p>
+          <p>
+            I am especially interested in product management roles where customer insight, product strategy,
+            and technical expertise come together. I enjoy making complex technology understandable,
+            prioritizing what matters, and measuring whether a solution creates real value.
+          </p>
+          <p>
+            I also mentor university students exploring early-career opportunities, graduate studies,
+            interview preparation, and long-term career direction in AI, data, and technology.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <p class="section-kicker"><i class="bx bx-book-open" aria-hidden="true"></i> Education</p>
+          <div class="stack-list">
+            <div class="stack-item">
+              <h3>Saint Mary's University</h3>
+              <p>MSc in Computer Science &middot; Sep 2023 – Aug 2025</p>
+              <p class="stack-meta">GPA 4.15 / 4.3 &middot; Durland Scholarship &middot; Mitacs Graduate Fellowship</p>
+            </div>
+            <div class="stack-item">
+              <h3>RCC Institute of Information Technology</h3>
+              <p>BTech in Electronics &amp; Communication Engineering &middot; Jun 2019 – Jun 2023</p>
+              <p class="stack-meta">GPA 9.27 / 10 &middot; Outstanding Achievement Award</p>
+            </div>
           </div>
-          <div class="stack-item">
-            <h3>RCC Institute of Information Technology</h3>
-            <p>BTech in Electronics & Communication Engineering, Jun 2019 - Jun 2023</p>
-            <p>GPA 9.27 / 10 | Outstanding Achievement Award</p>
-          </div>
-        </div>
-      </article>
+        </article>
+      </div>
     </section>
 
     <section class="section focus-section" id="focus">
       <div class="section-heading reveal">
-        <p class="section-kicker"><i class="bx bx-compass"></i> What I Focus On</p>
+        <p class="section-kicker"><span class="section-index">02</span><i class="bx bx-compass" aria-hidden="true"></i> What I Focus On</p>
         <h2>Product judgment backed by hands-on technical depth.</h2>
       </div>
 
       <div class="focus-grid">
-        <article class="card reveal">
-          <div class="focus-icon"><i class="bx bx-chip"></i></div>
+        <article class="card focus-card reveal">
+          <div class="focus-icon"><i class="bx bx-chip" aria-hidden="true"></i></div>
           <h3>Product management</h3>
           <p>I turn user needs and business goals into clear product problems, priorities, roadmaps, and useful experiences.</p>
         </article>
 
-        <article class="card reveal">
-          <div class="focus-icon"><i class="bx bx-scan"></i></div>
+        <article class="card focus-card reveal">
+          <div class="focus-icon"><i class="bx bx-scan" aria-hidden="true"></i></div>
           <h3>AI and GenAI engineering</h3>
           <p>I bring practical expertise in LLMs, GraphRAG, automation, machine learning, and evaluation to product delivery.</p>
         </article>
 
-        <article class="card reveal">
-          <div class="focus-icon"><i class="bx bx-world"></i></div>
-          <h3>Delivery and outcomes</h3>
-          <p>I work across design, data, engineering, and stakeholders to ship dependable solutions and measure their impact.</p>
+        <article class="card focus-card reveal">
+          <div class="focus-icon"><i class="bx bx-world" aria-hidden="true"></i></div>
+          <h3>Product delivery and outcomes</h3>
+          <p>I work across stakeholders and technical teams to move from discovery and design through implementation, adoption, and measurable impact.</p>
         </article>
       </div>
     </section>
 
     <section class="section" id="highlights">
       <div class="section-heading reveal">
-        <p class="section-kicker"><i class="bx bx-star"></i> Highlights</p>
+        <p class="section-kicker"><span class="section-index">03</span><i class="bx bx-star" aria-hidden="true"></i> Highlights</p>
         <h2>Product leadership, AI delivery, and community impact.</h2>
       </div>
 
@@ -170,7 +213,7 @@
 
         <article class="timeline-item card reveal">
           <span class="timeline-date">July 15, 2026</span>
-          <h3>Tech Mentor in Dalhousie University's Leacross Mentorship Program, the Tech@RBC Women Advisory Program, and RBC Quest Program</h3>
+          <h3>Tech Mentor in Dalhousie's Leacross Program, Tech@RBC Women Advisory, and RBC Quest & MentHerShip Programs</h3>
           <p>
             Serving as a mentor for students preparing for technical and business interviews, with a
             focus on structured preparation, practical resources, confidence building, and career
@@ -205,7 +248,17 @@
         <article class="timeline-item card reveal">
           <span class="timeline-date">2025</span>
           <h3>RBC Amplify award holder and Senior AI Engineer</h3>
-          <p>Built workflow enhancement systems for surveillance capability support, reducing friction for more than 200 branch directors and advisors.</p>
+          <p>Built AI automation and surveillance workflows that improved business processes and supported more than 200 branch directors and advisors.</p>
+        </article>
+
+        <article class="timeline-item card reveal">
+          <span class="timeline-date">May 28, 2024</span>
+          <h3>Satellite streak segmentation paper accepted at CRV 2024</h3>
+          <p>
+            Advanced satellite streak detection research resulted in the accepted paper
+            <em>SatStreaks: Towards Supervised Learning for Delineating Satellite Streaks from
+            Astronomical Images</em> at the 21st Conference on Robots and Vision.
+          </p>
         </article>
 
         <article class="timeline-item card reveal">
@@ -228,47 +281,36 @@
             building more inclusive spaces in technology.
           </p>
         </article>
-
-        <article class="timeline-item card reveal">
-          <span class="timeline-date">May 28, 2024</span>
-          <h3>Satellite streak segmentation paper accepted at CRV 2024</h3>
-          <p>
-            Advanced satellite streak detection research resulted in the accepted paper
-            <em>SatStreaks: Towards Supervised Learning for Delineating Satellite Streaks from
-            Astronomical Images</em> at the 21st Conference on Robots and Vision.
-          </p>
-        </article>
-
       </div>
     </section>
 
     <section class="section" id="work">
       <div class="section-heading reveal">
-        <p class="section-kicker"><i class="bx bx-briefcase-alt-2"></i> Work</p>
+        <p class="section-kicker"><span class="section-index">04</span><i class="bx bx-briefcase-alt-2" aria-hidden="true"></i> Work</p>
         <h2>Building AI products and workflows around real business needs.</h2>
       </div>
 
       <div class="experience-grid">
-        <article class="card reveal">
+        <article class="card experience-card reveal">
           <div class="card-topline">
             <h3>Senior AI Engineer</h3>
-            <span>May 2025 - Present</span>
+            <span class="tag-pill">May 2025 – Present</span>
           </div>
-          <p class="role-org">Royal Bank of Canada (RBC Amplify)</p>
+          <p class="role-org"><i class="bx bx-buildings" aria-hidden="true"></i> Royal Bank of Canada (RBC Amplify)</p>
           <ul class="detail-list">
             <li>Built an end-to-end AI email automation system to support business workflows.</li>
             <li>Built a GraphRAG database and mapped chunking and context strategies to improve retrieval and response generation.</li>
-            <li>Reduced business time by 50%, delivering $300K in ROI.</li>
+            <li>Reduced time spent on business processes by 50%, delivering $300K in ROI.</li>
             <li>Contributed to a patent-pending surveillance workflow platform used by 200+ branch directors and investment advisors.</li>
           </ul>
         </article>
 
-        <article class="card reveal">
+        <article class="card experience-card reveal">
           <div class="card-topline">
             <h3>Machine Learning Engineer</h3>
-            <span>Jan 2023 - Mar 2025</span>
+            <span class="tag-pill">Jan 2023 – Mar 2025</span>
           </div>
-          <p class="role-org">Modest Tree</p>
+          <p class="role-org"><i class="bx bx-buildings" aria-hidden="true"></i> Modest Tree</p>
           <ul class="detail-list">
             <li>Developed reinforcement learning experiments on top of YOLO detection pipelines.</li>
             <li>Improved boat-class precision by about 10% on maritime datasets.</li>
@@ -276,24 +318,24 @@
           </ul>
         </article>
 
-        <article class="card reveal">
+        <article class="card experience-card reveal">
           <div class="card-topline">
             <h3>Consumer Psychology Researcher</h3>
-            <span>Oct 2023 - Mar 2024</span>
+            <span class="tag-pill">Oct 2023 – Mar 2024</span>
           </div>
-          <p class="role-org">Sobey School of Business, Saint Mary's University</p>
+          <p class="role-org"><i class="bx bx-buildings" aria-hidden="true"></i> Sobey School of Business, Saint Mary's University</p>
           <ul class="detail-list">
             <li>Studied consumer response to avatar-based marketing and generative AI.</li>
             <li>Explored trust, policy needs, and responsible AI use in marketing contexts.</li>
           </ul>
         </article>
 
-        <article class="card reveal">
+        <article class="card experience-card reveal">
           <div class="card-topline">
             <h3>Machine Learning Researcher</h3>
-            <span>Sep 2023 - Aug 2025</span>
+            <span class="tag-pill">Sep 2023 – Aug 2025</span>
           </div>
-          <p class="role-org">Saint Mary's University</p>
+          <p class="role-org"><i class="bx bx-buildings" aria-hidden="true"></i> Saint Mary's University</p>
           <ul class="detail-list">
             <li>Developed an enhanced U-Net for satellite streak detection with 94% accuracy.</li>
             <li>Built an application for road maintenance prediction from binary road imagery.</li>
@@ -304,40 +346,46 @@
     </section>
 
     <section class="section two-column" id="research">
-      <article class="card reveal">
-        <p class="section-kicker"><i class="bx bx-code-block"></i> Selected Projects</p>
+      <div class="section-heading reveal">
+        <p class="section-kicker"><span class="section-index">05</span><i class="bx bx-code-block" aria-hidden="true"></i> Selected Projects</p>
         <h2>AI solutions applied to practical problems.</h2>
-        <div class="feature-list">
-          <div class="feature-item">
-            <h3>Road Maintenance Scheduling with Reinforcement Learning</h3>
-            <p>A web-based system using satellite imagery, road segmentation, and reinforcement learning to prioritize maintenance and support infrastructure decisions.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Graph Convolution Based Activity Closeness Estimation</h3>
-            <p>Combined human pose estimation, dynamic graph representations, and graph neural networks to improve video activity similarity analysis.</p>
-          </div>
-          <div class="feature-item">
-            <h3>Satellite Streak Segmentation</h3>
-            <p>Computer vision work accepted at CRV 2024, applying supervised learning to detect and delineate satellite streaks in astronomical imagery.</p>
-          </div>
-        </div>
-      </article>
+      </div>
 
-      <article class="card reveal">
-        <p class="section-kicker"><i class="bx bx-group"></i> Teaching, Skills & Leadership</p>
-        <h2>Beyond project work, I also teach, mentor, and lead.</h2>
-        <ul class="detail-list">
-          <li>Teaching Assistant for Operating Systems, Cryptography, Multimedia Computing, and Security Systems.</li>
-          <li>Mitacs mentor guiding 15+ global interns through research experiences in Canada.</li>
-          <li>Student leader with Saint Mary's Residence Life, facilitating 30+ wellness workshops.</li>
-          <li>Strong stack across Python, PyTorch, TensorFlow, RAG systems, geospatial analysis, Linux, Git, and applied ML workflows.</li>
-        </ul>
-      </article>
+      <div class="two-column-grid">
+        <article class="card reveal">
+          <p class="section-kicker"><i class="bx bx-bulb" aria-hidden="true"></i> Projects</p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <h3>Road Maintenance Scheduling with Reinforcement Learning</h3>
+              <p>A web-based system using satellite imagery, road segmentation, and reinforcement learning to prioritize maintenance and support infrastructure decisions.</p>
+            </div>
+            <div class="feature-item">
+              <h3>Graph Convolution Based Activity Closeness Estimation</h3>
+              <p>Combined human pose estimation, dynamic graph representations, and graph neural networks to improve video activity similarity analysis.</p>
+            </div>
+            <div class="feature-item">
+              <h3>Satellite Streak Segmentation</h3>
+              <p>Research-focused computer vision work on satellite streak detection and segmentation, contributing to accepted publication outcomes.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <p class="section-kicker"><i class="bx bx-group" aria-hidden="true"></i> Teaching, Skills &amp; Leadership</p>
+          <h2>Beyond project work, I also teach, mentor, and lead.</h2>
+          <ul class="detail-list detail-list-lg">
+            <li>Teaching Assistant for Operating Systems, Cryptography, Multimedia Computing, and Security Systems.</li>
+            <li>Mitacs mentor guiding 15+ global interns through research experiences in Canada.</li>
+            <li>Student leader with Saint Mary's Residence Life, facilitating 30+ wellness workshops.</li>
+            <li>Strong stack across Python, PyTorch, TensorFlow, RAG systems, geospatial analysis, Linux, Git, and applied ML workflows.</li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <section class="section awards-section" id="awards">
       <div class="section-heading reveal">
-        <p class="section-kicker"><i class="bx bx-award"></i> Awards & Scholarships</p>
+        <p class="section-kicker"><span class="section-index">06</span><i class="bx bx-award" aria-hidden="true"></i> Awards &amp; Scholarships</p>
         <h2>Recognition for technical growth, leadership, and community contribution.</h2>
       </div>
 
@@ -345,114 +393,84 @@
         <article class="card award-card reveal">
           <span class="timeline-date">May 2024</span>
           <h3>Problem Wall Winner, Arthur L. Irving Entrepreneurship Centre</h3>
-          <p class="award-issuer">Issued by Arthur L. Irving Entrepreneurship Centre, Saint Mary's University</p>
-          <p>
-            I received first place in the Problem Wall competition by solving a business challenge
-            provided by Vida Living.
-          </p>
+          <p class="award-issuer">Arthur L. Irving Entrepreneurship Centre, Saint Mary's University</p>
+          <p>I received first place in the Problem Wall competition by solving a business challenge provided by Vida Living.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">April 2024</span>
-          <h3>Faculty of Graduate Studies & Research Travel Grant</h3>
-          <p class="award-issuer">Issued by FGSR, Saint Mary's University</p>
-          <p>
-            Travel grant support to present a poster at the 21st Conference on Robots and Vision
-            2024 in Guelph, Ontario.
-          </p>
+          <h3>Faculty of Graduate Studies &amp; Research Travel Grant</h3>
+          <p class="award-issuer">FGSR, Saint Mary's University</p>
+          <p>Travel grant support to present a poster at the 21st Conference on Robots and Vision 2024 in Guelph, Ontario.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">January 2024</span>
-          <h3>Mitacs Accelerate Fellowship & NSBI Productivity Innovation Vouchers</h3>
-          <p class="award-issuer">Issued by Mitacs</p>
-          <p>
-            Supported a fully funded research internship at Modest Tree in Halifax, where I worked
-            as a machine learning engineer.
-          </p>
+          <h3>Mitacs Accelerate Fellowship &amp; NSBI Productivity Innovation Vouchers</h3>
+          <p class="award-issuer">Mitacs</p>
+          <p>Supported a fully funded research internship at Modest Tree in Halifax, where I worked as a machine learning engineer.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">October 2023</span>
           <h3>SMUworks Research Grant</h3>
-          <p class="award-issuer">Issued by Saint Mary's University Career & Experiential Learning</p>
-          <p>
-            Supported my research assistant work under Prof. Dr. Ethan Pancer on consumer responses
-            to generative AI, with the project later accepted as an in-person poster session at the
-            2024 AMA Marketing and Public Policy Conference.
-          </p>
+          <p class="award-issuer">Saint Mary's University Career &amp; Experiential Learning</p>
+          <p>Supported my research assistant work under Prof. Dr. Ethan Pancer on consumer responses to generative AI, with the project later accepted as an in-person poster session at the 2024 AMA Marketing and Public Policy Conference.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">September 2023</span>
           <h3>Durland Scholarships in Graduate Research</h3>
-          <p class="award-issuer">Issued by Saint Mary's University</p>
-          <p>
-            A 10,000 CAD entrance award for students pursuing research-based master's programs and
-            exceeding the minimum admission criteria.
-          </p>
+          <p class="award-issuer">Saint Mary's University</p>
+          <p>A 10,000 CAD entrance award for students pursuing research-based master's programs and exceeding the minimum admission criteria.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">September 2023</span>
           <h3>Mitacs Globalink Graduate Fellowship</h3>
-          <p class="award-issuer">Issued by Mitacs</p>
-          <p>
-            A 15,000 CAD graduate fellowship from Mitacs to support higher studies in Canada.
-          </p>
+          <p class="award-issuer">Mitacs</p>
+          <p>A 15,000 CAD graduate fellowship from Mitacs to support higher studies in Canada.</p>
         </article>
 
         <article class="card award-card reveal">
-          <span class="timeline-date">September 2023 - September 2025</span>
-          <h3>Faculty of Graduate Studies & Research Fellowship</h3>
-          <p class="award-issuer">Issued by Saint Mary's University</p>
-          <p>
-            Fellowship support during my graduate research period at Saint Mary's University.
-          </p>
+          <span class="timeline-date">Sep 2023 – Sep 2025</span>
+          <h3>Faculty of Graduate Studies &amp; Research Fellowship</h3>
+          <p class="award-issuer">Saint Mary's University</p>
+          <p>Fellowship support during my graduate research period at Saint Mary's University.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">February 2022</span>
           <h3>Mitacs Globalink Research Scholarship</h3>
-          <p class="award-issuer">Issued by Mitacs</p>
-          <p>
-            Selected as a Mitacs Globalink Research Scholar 2022 and matched to intern at Ecole de
-            technologie superieure as a research intern in Software and Information Technology
-            Engineering.
-          </p>
+          <p class="award-issuer">Mitacs</p>
+          <p>Selected as a Mitacs Globalink Research Scholar 2022 and matched to intern at École de technologie supérieure as a research intern in Software and Information Technology Engineering.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">July 2021</span>
           <h3>Grace Hopper Conference 2021 Student Scholarship Recipient</h3>
-          <p class="award-issuer">Issued by AnitaB.org</p>
-          <p>
-            Selected as a student scholar to attend the virtual Grace Hopper Celebration 2021, one
-            of the largest technology conferences focused on women in tech.
-          </p>
+          <p class="award-issuer">AnitaB.org</p>
+          <p>Selected as a student scholar to attend the virtual Grace Hopper Celebration 2021, one of the largest technology conferences focused on women in tech.</p>
         </article>
 
         <article class="card award-card reveal">
           <span class="timeline-date">July 2021</span>
-          <h3>Linux Foundation Training Scholar in the Women in Open Source Category</h3>
-          <p class="award-issuer">Issued by Linux Foundation</p>
-          <p>
-            Selected as one of 500 scholars worldwide in the women in open source category for
-            contributions toward building a more diverse technology community.
-          </p>
+          <h3>Linux Foundation Training Scholar, Women in Open Source</h3>
+          <p class="award-issuer">Linux Foundation</p>
+          <p>Selected as one of 500 scholars worldwide in the women in open source category for contributions toward building a more diverse technology community.</p>
         </article>
       </div>
     </section>
 
     <section class="section testimonials-section" id="testimonials">
       <div class="section-heading reveal">
-        <p class="section-kicker"><i class="bx bx-message-square-dots"></i> Testimonials</p>
+        <p class="section-kicker"><span class="section-index">07</span><i class="bx bx-message-square-dots" aria-hidden="true"></i> Testimonials</p>
         <h2>Students are gaining practical value from my mentorship.</h2>
       </div>
 
       <div class="testimonials-grid">
         <article class="card testimonial-card reveal">
-          <div class="quote-mark"><i class="bx bxs-quote-alt-left"></i></div>
+          <div class="quote-mark"><i class="bx bxs-quote-alt-left" aria-hidden="true"></i></div>
           <p class="testimonial-text">
             My first session with my Leacross mentor, Susrita, was very informative yet casual,
             which made it easy to have an open conversation. She shared a lot of valuable
@@ -465,13 +483,13 @@
             steps that I can fit into my schedule between our meetings, but I look forward to coming
             up with these plans in our future sessions.
           </p>
-          <p class="testimonial-attribution">Student mentee in a career mentorship program</p>
+          <p class="testimonial-attribution">— Student mentee in a career mentorship program</p>
         </article>
 
         <article class="card mentor-card reveal">
-          <p class="section-kicker"><i class="bx bx-user-voice"></i> Mentorship Impact</p>
+          <p class="section-kicker"><i class="bx bx-user-voice" aria-hidden="true"></i> Mentorship Impact</p>
           <h3>How I support students</h3>
-          <ul class="detail-list">
+          <ul class="detail-list detail-list-lg">
             <li>Guidance on early-career paths in AI, data, risk, compliance, and technology roles.</li>
             <li>Interview preparation for both technical and business-facing conversations.</li>
             <li>Support for higher-studies planning, research direction, and graduate application thinking.</li>
@@ -483,7 +501,7 @@
 
     <section class="section contact-section" id="contact">
       <article class="card contact-card reveal">
-        <p class="section-kicker"><i class="bx bx-send"></i> Contact</p>
+        <p class="section-kicker"><span class="section-index">08</span><i class="bx bx-send" aria-hidden="true"></i> Contact</p>
         <h2>Interested in product management and AI engineering opportunities.</h2>
         <p>
           I am interested in roles where product strategy, customer and business needs, and technical
@@ -492,15 +510,15 @@
 
         <div class="contact-links">
           <a href="mailto:susritachatterjee2018@gmail.com">
-            <i class="bx bx-envelope"></i>
+            <i class="bx bx-envelope" aria-hidden="true"></i>
             <span>susritachatterjee2018@gmail.com</span>
           </a>
-          <a href="https://www.linkedin.com/in/susrita-chatterjee-423519194/" target="_blank" rel="noreferrer">
-            <i class="bx bxl-linkedin-square"></i>
+          <a href="https://www.linkedin.com/in/susrita-chatterjee-423519194/" target="_blank" rel="noreferrer noopener">
+            <i class="bx bxl-linkedin-square" aria-hidden="true"></i>
             <span>LinkedIn</span>
           </a>
-          <a href="https://github.com/Susritachatterjee2020" target="_blank" rel="noreferrer">
-            <i class="bx bxl-github"></i>
+          <a href="https://github.com/Susritachatterjee2020" target="_blank" rel="noreferrer noopener">
+            <i class="bx bxl-github" aria-hidden="true"></i>
             <span>GitHub</span>
           </a>
         </div>
@@ -509,9 +527,13 @@
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Susrita Chatterjee. Product thinking, engineering, and measurable impact.</p>
+    <p>&copy; <span id="year">2026</span> Susrita Chatterjee. Designed around product thinking, engineering, and measurable impact.</p>
   </footer>
 
-  <script src="script.js"></script>
+  <button class="to-top" id="to-top" aria-label="Back to top">
+    <i class="bx bx-up-arrow-alt" aria-hidden="true"></i>
+  </button>
+
+  <script src="script.js?v=2"></script>
 </body>
 </html>
