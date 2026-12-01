@@ -347,15 +347,38 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     if (badge) badge.innerHTML = BADGE_PLAY;
   }
 
+  /* ---- recorded voice: assets/voice/<section-id>.mp3, browser TTS as fallback ---- */
+  const VOICE_DIR = "assets/voice/";
+  let audio = null;
+  const missingClips = new Set();
+
+  function finish(myRun) {
+    if (myRun === runId) { setIdle(active); active = null; }
+  }
+
+  function playClip(key, myRun, fallback) {
+    if (!key || missingClips.has(key)) { fallback(); return; }
+    audio = new Audio(VOICE_DIR + key + ".mp3");
+    audio.addEventListener("ended", () => finish(myRun));
+    audio.addEventListener("error", () => {
+      missingClips.add(key);
+      if (myRun === runId) fallback();
+    });
+    audio.play().catch((err) => {
+      // NotAllowedError etc. – fall back to synthetic speech; a missing file reports via "error"
+      if (err && err.name !== "AbortError" && myRun === runId && !missingClips.has(key)) fallback();
+    });
+  }
+
   function stop() {
     runId++;
+    if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio = null; }
     synth?.cancel();
     setIdle(active);
     active = null;
   }
 
-  function read(buddy, container, intro) {
-    if (!synth) return;
+  function read(buddy, container, intro, key) {
     const wasMine = active && active.buddy === buddy;
     stop();
     if (wasMine) return; // second tap = stop
@@ -369,6 +392,11 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     const badge = buddy.querySelector(".buddy-badge");
     if (badge) badge.innerHTML = BADGE_STOP;
 
+    playClip(key, myRun, () => speak(container, intro, myRun));
+  }
+
+  function speak(container, intro, myRun) {
+    if (!synth) { finish(myRun); return; }
     const chunks = chunk((intro ? intro + " " : "") + sectionText(container));
     chunks.forEach((part, i) => {
       const u = new SpeechSynthesisUtterance(part);
@@ -377,9 +405,9 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
       u.rate = 0.95;  // unhurried
       u.volume = 1;
       if (i === chunks.length - 1) {
-        u.onend = () => { if (myRun === runId) { setIdle(active); active = null; } };
+        u.onend = () => finish(myRun);
       }
-      u.onerror = () => { if (myRun === runId) { setIdle(active); active = null; } };
+      u.onerror = () => finish(myRun);
       synth.speak(u);
     });
   }
@@ -391,8 +419,8 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
   const heroBuddy = document.getElementById("hero-buddy");
   const hero = document.getElementById("home");
   if (heroBuddy && hero) {
-    if (synth) heroBuddy.insertAdjacentHTML("beforeend", `<span class="buddy-badge">${BADGE_PLAY}</span>`);
-    heroBuddy.addEventListener("click", () => read(heroBuddy, hero.querySelector(".hero-copy") || hero, "Hi! I'm Susrita."));
+    heroBuddy.insertAdjacentHTML("beforeend", `<span class="buddy-badge">${BADGE_PLAY}</span>`);
+    heroBuddy.addEventListener("click", () => read(heroBuddy, hero.querySelector(".hero-copy") || hero, "Hi! I'm Susrita.", hero.id));
   }
 
   /* ---- add an avatar to every section ---- */
@@ -407,13 +435,13 @@ if (yearEl) yearEl.textContent = String(new Date().getFullYear());
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "buddy section-buddy";
-    btn.setAttribute("aria-label", synth ? `Read aloud: ${title}` : `Avatar pointing at: ${title}`);
+    btn.setAttribute("aria-label", `Read aloud: ${title}`);
     btn.setAttribute("aria-pressed", "false");
-    btn.title = synth ? "Tap me to listen" : "";
-    btn.innerHTML = BUDDY_IMGS + (synth ? `<span class="buddy-badge">${BADGE_PLAY}</span>` : "");
+    btn.title = "Tap me to listen";
+    btn.innerHTML = BUDDY_IMGS + `<span class="buddy-badge">${BADGE_PLAY}</span>`;
     host.classList.add("has-buddy");
     host.appendChild(btn);
-    btn.addEventListener("click", () => read(btn, section));
+    btn.addEventListener("click", () => read(btn, section, "", section.id));
     buddies.push(btn);
   });
 
